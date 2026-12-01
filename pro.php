@@ -1,0 +1,5 @@
+<?php require_once 'config.php';$u=current_user($pdo);$pageTitle='PhysicGo Pro';require 'header.php';?>
+<section class="pro-hero"><span class="eyebrow">PHYSICGO PRO</span><h1>Учись без ограничений.</h1><p class="muted">Больше практики, больше возможностей, больше открытий.</p><div class="pro-price">💎 PRO</div></section>
+<div class="pro-features"><div class="feature"><span>∞</span><b>Неограниченные задания</b><small>Учись столько, сколько хочешь.</small></div><div class="feature"><span>⚡</span><b>×2 рейтинг</b><small>Получай вдвое больше рейтинга за задания.</small></div><div class="feature"><span>🌌</span><b>Неоновый профиль</b><small>Особое оформление твоей страницы.</small></div></div>
+<section class="card pro-buy"><h2>Открой все возможности</h2><p class="muted">Оплата пока не подключена. Кнопка демонстрационная.</p><button class="btn primary full" id="proButton">Оформить Pro</button><p class="muted tiny" id="proMessage">Скоро здесь появится оформление подписки.</p></section>
+<?php require 'footer.php'; ?>

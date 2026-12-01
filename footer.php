@@ -1,0 +1,1 @@
+</main><footer>PhysicGo · Учись понимать мир</footer><script src="assets/app.js"></script></body></html>
