@@ -1,10 +1,22 @@
 <?php
-require_once 'config.php';require 'course.php';$u=current_user($pdo);
-$q=$pdo->prepare('SELECT lesson_no FROM lesson_progress WHERE user_id=?');$q->execute([$u['id']]);$done=array_map('intval',$q->fetchAll(PDO::FETCH_COLUMN));$next=count($done)+1;
-$pageTitle='Уроки';require 'header.php';?>
-<div class="page-heading"><span class="eyebrow">КАРТА ОБУЧЕНИЯ</span><h1>🪵 Деревянный этап</h1><p class="muted">Пройди все испытания, чтобы открыть следующий уровень.</p></div>
-<div class="lesson-list"><?php foreach($lessons as $n=>$lesson):$complete=in_array($n,$done,true);$locked=$n>$next;?><article class="lesson-row <?=$complete?'complete':''?> <?=$locked?'locked':''?>">
-<div class="lesson-number"><?=$complete?'✓':($n===10?'👑':$n)?></div><div class="lesson-info"><small><?=$n===10?'БОСС ЭТАПА':'УРОК '.$n?></small><b><?=e($lesson['title'])?></b></div>
-<?php if($complete): ?><span class="status">Выполнено</span><?php elseif($locked): ?><span class="status">🔒 Закрыто</span><?php else: ?><a class="btn small primary" href="theory.php?lesson=<?=$n?>">Начать</a><?php endif; ?>
-</article><?php endforeach; ?></div>
+require 'config.php';
+require 'course.php';
+$rows = catalog($pdo,current_user($pdo)['id']);
+$next = next_lesson($rows);
+$pageTitle = 'Карта обучения';
+require 'header.php';
+?>
+<h1>Карта обучения</h1>
+<?php $stage = null; foreach ($rows as $lesson): ?>
+    <?php if ($stage !== $lesson['stage_id']): $stage=$lesson['stage_id']; ?>
+        <h2><?=e($lesson['stage'])?> этап</h2>
+    <?php endif; ?>
+    <article class="lesson-row">
+        <div class="lesson-number"><?=$lesson['position']?></div>
+        <div class="lesson-info"><b><?=e($lesson['title'])?></b></div>
+        <?php if ($lesson['completed_at']): ?><span>✓ Пройден</span>
+        <?php elseif ($lesson['id']===$next['id']): ?><a class="btn primary small" href="theory.php?lesson=<?=$lesson['id']?>">Начать</a>
+        <?php else: ?><span>Закрыто</span><?php endif; ?>
+    </article>
+<?php endforeach; ?>
 <?php require 'footer.php'; ?>

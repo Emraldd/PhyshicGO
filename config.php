@@ -32,7 +32,8 @@ function csrf_token(): string {
     return $_SESSION['csrf'];
 }
 function verify_csrf(): void {
-    if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    if (empty($_SESSION['csrf']) || !is_string($_POST['csrf'] ?? null)
+        || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
         http_response_code(400); exit('Некорректный запрос. Обновите страницу.');
     }
 }
