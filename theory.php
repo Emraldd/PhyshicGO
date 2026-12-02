@@ -1,11 +1,25 @@
 <?php
-require_once 'config.php';require 'course.php';$u=current_user($pdo);$n=(int)($_GET['lesson']??1);
-if(!isset($lessons[$n])){http_response_code(404);exit('Урок не найден');}
-$q=$pdo->prepare('SELECT 1 FROM lesson_progress WHERE user_id=? AND lesson_no=?');$q->execute([$u['id'],$n]);if($q->fetch()){flash('Это задание уже выполнено.','info');header('Location: lessons.php');exit;}
-$q=$pdo->prepare('SELECT COUNT(*) FROM lesson_progress WHERE user_id=?');$q->execute([$u['id']]);if($n>(int)$q->fetchColumn()+1){flash('Сначала выполни предыдущее задание!','error');header('Location: lessons.php');exit;}
-$lesson=$lessons[$n];$pageTitle='Теория';require 'header.php';?>
-<div class="lesson-top"><a href="lessons.php" class="text-link">← Все уроки</a><span class="pill">УРОК <?=$n?> / 10</span></div>
-<section class="card theory-card"><span class="eyebrow">ТЕОРИЯ · 2 МИНУТЫ</span><h1><?=e($lesson['title'])?></h1><div class="theory-symbol">📘</div><p class="theory-text"><?=e($lesson['theory'])?></p>
-<div class="tip"><b>Запомни</b><p>Не торопись: главное — понять идею, а не просто угадать ответ.</p></div>
-<a class="btn primary full" href="exercise.php?lesson=<?=$n?>">Далее: перейти к заданиям →</a></section>
+require 'config.php';
+require 'course.php';
+$user = current_user($pdo)['id'];
+$lesson = next_lesson(catalog($pdo,$user));
+if (!$lesson || $lesson['id'] != ($_GET['lesson'] ?? 0)) go('lessons.php');
+$blocks = query_db($pdo,'SELECT heading,body FROM theory_blocks WHERE lesson_id=? ORDER BY position',[$lesson['id']])->fetchAll();
+$pageTitle = $lesson['title'];
+require 'header.php';
+?>
+<a href="lessons.php" class="text-link">← Карта обучения</a>
+<div class="page-heading"><small><?=e($lesson['stage'])?> этап · около 5 минут</small><h1><?=e($pageTitle)?></h1></div>
+<?php foreach ($blocks as $index=>$block): ?>
+<section class="card theory-step" id="block-<?=$index+1?>" tabindex="-1">
+    <small>Теория · <?=$index+1?> из <?=count($blocks)?></small>
+    <h2><?=e($block['heading'])?></h2><p><?=e($block['body'])?></p>
+    <?php if ($index+1<count($blocks)): ?><a class="btn secondary" href="#block-<?=$index+2?>">Дальше ↓</a><?php endif; ?>
+</section>
+<?php endforeach; ?>
+<form action="submit.php" method="post">
+    <input type="hidden" name="csrf" value="<?=e(csrf_token())?>">
+    <input type="hidden" name="lesson" value="<?=$lesson['id']?>">
+    <button class="btn primary" name="start" value="lesson">Перейти к практике →</button>
+</form>
 <?php require 'footer.php'; ?>

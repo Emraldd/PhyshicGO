@@ -1,64 +1,173 @@
 <?php
-$stageName = 'Деревянный';
-$lessons = [
-  1 => ['title'=>'Что изучает физика?', 'theory'=>'Физика — наука о природе. Она изучает явления, свойства материи и закономерности окружающего мира. Наблюдения и эксперименты помогают проверять физические идеи.',
-       'questions'=>[
-        ['q'=>'Что изучает физика?','a'=>['Только растения','Явления природы и свойства материи','Только историю','Только числа'],'correct'=>1,'why'=>'Физика изучает природные явления и общие законы природы.'],
-        ['q'=>'Как проверяют физические гипотезы?','a'=>['Экспериментом','Голосованием','По цвету','Случайно'],'correct'=>0,'why'=>'Эксперимент позволяет проверить предположение.'],
-        ['q'=>'Как называется целенаправленное изучение явления?','a'=>['Наблюдение','Фантазия','Отдых','Рисование'],'correct'=>0,'why'=>'Наблюдение — один из методов физического исследования.'],
-        ['q'=>'Что является физическим явлением?','a'=>['Таяние льда','Название города','Слово в книге','Номер страницы'],'correct'=>0,'why'=>'Таяние — изменение агрегатного состояния вещества.']]],
-  2 => ['title'=>'Физические тела и вещества','theory'=>'Физическое тело — отдельный предмет. Вещество — материал, из которого оно состоит. Например, медная проволока — тело, а медь — вещество.',
-       'questions'=>[
-        ['q'=>'Что такое физическое тело?','a'=>['Отдельный предмет','Единица времени','Формула','Скорость'],'correct'=>0,'why'=>'Тело — отдельный предмет, имеющий форму и объём.'],
-        ['q'=>'Из чего сделана медная проволока?','a'=>['Из скорости','Из меди','Из температуры','Из света'],'correct'=>1,'why'=>'Медь — вещество, из которого изготовлена проволока.'],
-        ['q'=>'Что из списка является веществом?','a'=>['Стол','Стакан','Алюминий','Мяч'],'correct'=>2,'why'=>'Алюминий — вещество.'],
-        ['q'=>'Что является физическим телом?','a'=>['Железо','Вода','Капля воды','Кислород'],'correct'=>2,'why'=>'Капля воды — отдельное тело.']]],
-  3 => ['title'=>'Физические величины','theory'=>'Физическая величина описывает измеряемое свойство тела или явления. Примеры: длина, масса, время и температура. У каждой величины есть единица измерения.',
-       'questions'=>[
-        ['q'=>'Что измеряют в килограммах?','a'=>['Время','Массу','Длину','Температуру'],'correct'=>1,'why'=>'Килограмм — единица массы.'],
-        ['q'=>'В чём измеряют время в системе СИ?','a'=>['В метрах','В секундах','В литрах','В ньютонах'],'correct'=>1,'why'=>'Основная единица времени — секунда.'],
-        ['q'=>'Какая величина описывает протяжённость?','a'=>['Длина','Масса','Сила','Мощность'],'correct'=>0,'why'=>'Длина характеризует протяжённость.'],
-        ['q'=>'Что необходимо для измерения величины?','a'=>['Единица и прибор','Только мнение','Цвет','Музыка'],'correct'=>0,'why'=>'Измерение сравнивает величину с выбранной единицей.']]],
-  4 => ['title'=>'Измерение длины','theory'=>'Длину измеряют линейкой или рулеткой. В системе СИ основная единица длины — метр (м). Один метр равен 100 сантиметрам.',
-       'questions'=>[
-        ['q'=>'Основная единица длины СИ?','a'=>['Килограмм','Метр','Секунда','Ампер'],'correct'=>1,'why'=>'Метр — основная единица длины.'],
-        ['q'=>'Сколько сантиметров в одном метре?','a'=>['10','100','1000','На 1'],'correct'=>1,'why'=>'1 м = 100 см.'],
-        ['q'=>'Чем удобнее измерить длину комнаты?','a'=>['Рулеткой','Весами','Часами','Термометром'],'correct'=>0,'why'=>'Рулетка подходит для измерения больших длин.'],
-        ['q'=>'Как записать 2 метра в сантиметрах?','a'=>['20 см','200 см','2000 см','2 см'],'correct'=>1,'why'=>'2 × 100 = 200 см.']]],
-  5 => ['title'=>'Масса и её измерение','theory'=>'Масса показывает инертные свойства тела. В системе СИ масса измеряется в килограммах. Для измерения используют весы.',
-       'questions'=>[
-        ['q'=>'В чём измеряется масса в СИ?','a'=>['Ньютонах','Килограммах','Метрах','Секундах'],'correct'=>1,'why'=>'Единица массы — килограмм.'],
-        ['q'=>'Какой прибор измеряет массу?','a'=>['Весы','Линейка','Компас','Секундомер'],'correct'=>0,'why'=>'Массу измеряют весами.'],
-        ['q'=>'Сколько граммов в килограмме?','a'=>['10','100','1000','10000'],'correct'=>2,'why'=>'1 кг = 1000 г.'],
-        ['q'=>'Что имеет большую массу?','a'=>['1 кг','500 г','Одинаковую','Нельзя сравнить'],'correct'=>0,'why'=>'1 кг = 1000 г, что больше 500 г.']]],
-  6 => ['title'=>'Время и секундомер','theory'=>'Время показывает длительность событий. Основная единица времени в СИ — секунда. Для измерения интервалов времени используют часы и секундомеры.',
-       'questions'=>[
-        ['q'=>'Единица времени СИ?','a'=>['Метр','Секунда','Килограмм','Паскаль'],'correct'=>1,'why'=>'Секунда — основная единица времени.'],
-        ['q'=>'Чем измерить время забега?','a'=>['Секундомером','Весами','Линейкой','Термометром'],'correct'=>0,'why'=>'Секундомер измеряет промежутки времени.'],
-        ['q'=>'Сколько секунд в одной минуте?','a'=>['10','60','100','360'],'correct'=>1,'why'=>'1 минута = 60 секунд.'],
-        ['q'=>'Что показывает длительность события?','a'=>['Время','Масса','Длина','Объём'],'correct'=>0,'why'=>'Длительность характеризуется временем.']]],
-  7 => ['title'=>'Температура','theory'=>'Температура характеризует тепловое состояние тела. В быту часто используют градусы Цельсия, а основная единица СИ — кельвин.',
-       'questions'=>[
-        ['q'=>'Какой прибор измеряет температуру?','a'=>['Термометр','Весы','Линейка','Барометр'],'correct'=>0,'why'=>'Температуру измеряют термометром.'],
-        ['q'=>'Единица температуры СИ?','a'=>['Кельвин','Метр','Килограмм','Ньютон'],'correct'=>0,'why'=>'Кельвин — основная единица температуры.'],
-        ['q'=>'Что обычно происходит с водой при нагревании?','a'=>['Она охлаждается','Её температура растёт','Масса исчезает','Время останавливается'],'correct'=>1,'why'=>'При нагревании температура воды обычно увеличивается.'],
-        ['q'=>'В чём часто измеряют температуру в быту?','a'=>['В градусах Цельсия','В метрах','В ньютонах','В килограммах'],'correct'=>0,'why'=>'Градусы Цельсия широко применяются в быту.']]],
-  8 => ['title'=>'Плотность вещества','theory'=>'Плотность показывает, какая масса приходится на единицу объёма. Формула: ρ = m / V, где m — масса, V — объём.',
-       'questions'=>[
-        ['q'=>'Формула плотности?','a'=>['ρ = m / V','ρ = V / m','ρ = m × V','ρ = m + V'],'correct'=>0,'why'=>'Плотность равна массе, делённой на объём.'],
-        ['q'=>'Что обозначает m в формуле?','a'=>['Массу','Объём','Время','Силу'],'correct'=>0,'why'=>'m обозначает массу.'],
-        ['q'=>'Что обозначает V?','a'=>['Скорость','Объём','Температуру','Длину'],'correct'=>1,'why'=>'V обозначает объём.'],
-        ['q'=>'Если масса растёт, а объём тот же, плотность...','a'=>['Уменьшается','Растёт','Не меняется','Становится нулём'],'correct'=>1,'why'=>'При неизменном объёме увеличение массы увеличивает плотность.']]],
-  9 => ['title'=>'Повторение основ','theory'=>'Повторим ключевые понятия: физика изучает природу, величины измеряются приборами, а результаты записываются с единицами измерения.',
-       'questions'=>[
-        ['q'=>'Что изучает физика?','a'=>['Природные явления','Только языки','Только карты','Только музыку'],'correct'=>0,'why'=>'Физика изучает природные явления и законы.'],
-        ['q'=>'Единица массы СИ?','a'=>['Килограмм','Метр','Секунда','Кельвин'],'correct'=>0,'why'=>'Масса измеряется в килограммах.'],
-        ['q'=>'Прибор для измерения температуры?','a'=>['Термометр','Весы','Рулетка','Секундомер'],'correct'=>0,'why'=>'Температуру измеряют термометром.'],
-        ['q'=>'Сколько сантиметров в метре?','a'=>['100','10','1000','60'],'correct'=>0,'why'=>'В одном метре 100 сантиметров.']]],
-  10 => ['title'=>'БОСС: испытание новичка','theory'=>'Финальное испытание деревянного этапа! Здесь собраны вопросы по всем темам этапа. Чтобы пройти босса, ответь правильно минимум на 3 вопроса из 4.',
-       'questions'=>[
-        ['q'=>'Основная единица длины СИ?','a'=>['Метр','Секунда','Килограмм','Кельвин'],'correct'=>0,'why'=>'Метр — основная единица длины.'],
-        ['q'=>'Формула плотности?','a'=>['ρ = m / V','ρ = V / m','ρ = m + V','ρ = m × V'],'correct'=>0,'why'=>'Плотность равна массе, делённой на объём.'],
-        ['q'=>'Что измеряют секундомером?','a'=>['Время','Массу','Длину','Температуру'],'correct'=>0,'why'=>'Секундомер измеряет время.'],
-        ['q'=>'Что является веществом?','a'=>['Медь','Медная проволока','Мяч','Стол'],'correct'=>0,'why'=>'Медь — вещество, проволока — тело.']]]
-];
+declare(strict_types=1);
+
+function query_db(PDO $db, string $sql, array $params = []): PDOStatement {
+    $statement = $db->prepare($sql);
+    $statement->execute($params);
+    return $statement;
+}
+
+function catalog(PDO $db, int $user): array {
+    return query_db($db, 'SELECT l.*, s.title AS stage, p.completed_at
+        FROM lessons l JOIN stages s ON s.id=l.stage_id
+        LEFT JOIN lesson_progress p ON p.lesson_no=l.id AND p.user_id=?
+        ORDER BY s.position, l.position', [$user])->fetchAll();
+}
+
+function next_lesson(array $catalog): ?array {
+    foreach ($catalog as $lesson) {
+        if ($lesson['completed_at'] === null) return $lesson;
+    }
+    return null;
+}
+
+function go(string $path): never {
+    header('Location: '.$path, true, 303);
+    exit;
+}
+
+function course_conflict(string $message): never {
+    throw new DomainException($message);
+}
+
+// All attempt mutations take the same user lock before reading progress or quota.
+function course_transaction(PDO $db, int $user, callable $work): mixed {
+    $db->beginTransaction();
+    try {
+        query_db($db, 'SELECT id FROM users WHERE id=? FOR UPDATE', [$user])->fetchColumn();
+        $result = $work();
+        $db->commit();
+        return $result;
+    } catch (Throwable $error) {
+        $db->rollBack();
+        throw $error;
+    }
+}
+
+function daily_count(PDO $db, int $user): int {
+    return (int)query_db($db, 'SELECT completed_count FROM daily_activity
+        WHERE user_id=? AND activity_date=CURDATE()', [$user])->fetchColumn();
+}
+
+function start_attempt(PDO $db, int $user, ?int $lesson): int {
+    $active = query_db($db, "SELECT id FROM attempts WHERE user_id=? AND lesson_id <=> ?
+        AND status='active'", [$user,$lesson])->fetchColumn();
+    if ($active) return (int)$active;
+
+    if ($lesson !== null) {
+        if ((int)(next_lesson(catalog($db,$user))['id'] ?? 0) !== $lesson || $lesson < 1)
+            course_conflict('Открой доступный урок на карте обучения.');
+        if (daily_count($db,$user) >= 5) course_conflict('Сегодня пройдено пять уроков. Можно продолжить повторение.');
+        $questions = query_db($db, 'SELECT id FROM questions WHERE lesson_id=? ORDER BY position', [$lesson])->fetchAll(PDO::FETCH_COLUMN);
+    } else {
+        $questions = query_db($db, 'SELECT (SELECT q.id FROM questions q
+            JOIN lessons l ON l.id=q.lesson_id JOIN lesson_progress p ON p.lesson_no=l.id
+            WHERE l.topic_id=r.topic_id AND p.user_id=r.user_id ORDER BY RAND() LIMIT 1) AS id
+            FROM topic_reviews r WHERE r.user_id=? AND r.due_on<=CURDATE()
+            ORDER BY r.due_on,r.topic_id LIMIT 4', [$user])->fetchAll(PDO::FETCH_COLUMN);
+    }
+    if (!$questions || in_array(null,$questions,true)) course_conflict('Сейчас нет заданий для этой тренировки.');
+    query_db($db, 'INSERT INTO attempts(user_id,lesson_id) VALUES(?,?)', [$user,$lesson]);
+    $id = (int)$db->lastInsertId();
+    foreach ($questions as $index => $question) {
+        query_db($db,'INSERT INTO attempt_items(attempt_id,position,question_id) VALUES(?,?,?)',[$id,$index+1,$question]);
+    }
+    return $id;
+}
+
+function attempt_data(PDO $db, int $user, int $id): array {
+    $attempt = query_db($db,'SELECT a.*,l.title,l.pass_count,l.topic_id,l.stage_id FROM attempts a
+        LEFT JOIN lessons l ON l.id=a.lesson_id WHERE a.id=? AND a.user_id=?',[$id,$user])->fetch();
+    if (!$attempt) course_conflict('Тренировка не найдена.');
+    return $attempt;
+}
+
+function attempt_items(PDO $db, int $id): array {
+    return query_db($db,'SELECT i.*,q.kind,q.prompt,q.options_json,q.accepted_json,q.unit,
+        q.hint,q.explanation,l.topic_id FROM attempt_items i JOIN questions q ON q.id=i.question_id
+        JOIN lessons l ON l.id=q.lesson_id WHERE i.attempt_id=? ORDER BY i.position',[$id])->fetchAll();
+}
+
+function answer_matches(array $item, string $answer): bool {
+    $accepted = json_decode($item['accepted_json'],true,512,JSON_THROW_ON_ERROR);
+    if ($item['kind'] === 'number') {
+        $number = str_replace(',','.',$answer);
+        if (!preg_match('/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/D',$number)) return false;
+        foreach ($accepted as $value) {
+            if ((float)$number === (float)$value) return true;
+        }
+        return false;
+    }
+    if ($item['kind'] === 'formula') {
+        $normalize = static fn($value) => preg_replace('/\s+/u','',str_replace('÷','/',$value));
+        return in_array($normalize($answer),array_map($normalize,$accepted),true);
+    }
+    return in_array($answer,$accepted,true);
+}
+
+function finish_attempt(PDO $db, array $attempt, array $items): void {
+    $user = $attempt['user_id'];
+    $correct = array_sum(array_column($items,'first_ok'));
+    $reward = 0;
+    if ($attempt['lesson_id'] === null) {
+        $status = 'reviewed';
+        foreach ($items as $item) {
+            $params = [$user,$item['topic_id']];
+            $old = (int)query_db($db,'SELECT interval_days FROM topic_reviews WHERE user_id=? AND topic_id=?',$params)->fetchColumn();
+            $days = $item['first_ok'] ? ([1=>3,3=>7,7=>14,14=>30,30=>30][$old] ?? 1) : 1;
+            query_db($db,'UPDATE topic_reviews SET interval_days=?,due_on=DATE_ADD(CURDATE(), INTERVAL ? DAY)
+                WHERE user_id=? AND topic_id=?',[$days,$days,...$params]);
+        }
+    } elseif ($correct < $attempt['pass_count']) {
+        $status = 'failed';
+    } else {
+        if (daily_count($db,$user) >= 5) course_conflict('Лимит на сегодня исчерпан. Заверши урок завтра.');
+        $status = 'passed';
+        $reward = 20 + 5*$correct;
+        query_db($db,'INSERT INTO lesson_progress(user_id,lesson_no,rating_earned) VALUES(?,?,?)',[$user,$attempt['lesson_id'],$reward]);
+        $remaining = query_db($db,'SELECT COUNT(*) FROM lessons l LEFT JOIN lesson_progress p
+            ON p.lesson_no=l.id AND p.user_id=? WHERE l.stage_id=? AND p.id IS NULL',[$user,$attempt['stage_id']])->fetchColumn();
+        if ((int)$remaining === 0) {
+            query_db($db,'INSERT INTO completed_stages(user_id,stage_id) VALUES(?,?)
+                ON DUPLICATE KEY UPDATE stage_id=completed_stages.stage_id',[$user,$attempt['stage_id']]);
+        }
+        query_db($db,'UPDATE users SET rating=rating+?,completed_lessons=completed_lessons+1 WHERE id=?',[$reward,$user]);
+        query_db($db,'INSERT INTO daily_activity(user_id,activity_date,completed_count) VALUES(?,CURDATE(),1)
+            ON DUPLICATE KEY UPDATE completed_count=completed_count+1',[$user]);
+        query_db($db,'INSERT INTO topic_reviews(user_id,topic_id,due_on) VALUES(?,?,CURDATE()+INTERVAL 1 DAY)
+            ON DUPLICATE KEY UPDATE due_on=LEAST(due_on,CURDATE()+INTERVAL 1 DAY)',[$user,$attempt['topic_id']]);
+    }
+    query_db($db,'UPDATE attempts SET status=?,reward=? WHERE id=?',[$status,$reward,$attempt['id']]);
+}
+
+function advance_attempt(PDO $db, array $attempt, array $post): void {
+    $id = $attempt['id'];
+    $items = attempt_items($db,$id);
+    $step = (int)$attempt['step'];
+    $item = $items[$step-1];
+    // An old form can be submitted by a second tab or after a network retry.
+    if ((int)($post['step'] ?? 0) !== $step || (int)($post['tries'] ?? -1) !== (int)$item['tries']) return;
+    if ($item['last_ok'] || $item['tries'] >= 2) {
+        if (($post['action'] ?? '') !== 'next') return;
+        if ($step === count($items)) finish_attempt($db,$attempt,$items);
+        else query_db($db,'UPDATE attempts SET step=step+1 WHERE id=?',[$id]);
+        return;
+    }
+    if (($post['action'] ?? '') !== 'answer') return;
+    $answer = is_string($post['answer'] ?? null) ? trim($post['answer']) : '';
+    if ($answer === '' || strlen($answer)>2048) return;
+    $ok = (int)answer_matches($item,$answer);
+    query_db($db,'UPDATE attempt_items SET first_answer=COALESCE(first_answer,?),last_answer=?,
+        first_ok=IF(tries=0,?,first_ok),last_ok=?,tries=tries+1 WHERE attempt_id=? AND position=?',
+        [$answer,$answer,$ok,$ok,$id,$step]);
+}
+
+function stage_progress(array $rows): array {
+    $current = next_lesson($rows) ?? end($rows);
+    $stage = array_filter($rows,static fn($row) => $row['stage_id']===$current['stage_id']);
+    return [
+        'name'=>$current['stage'] ?? 'Нет уроков',
+        'total'=>count($stage),
+        'done'=>count(array_filter(array_column($stage,'completed_at')))
+    ];
+}
